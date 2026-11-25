@@ -1,0 +1,472 @@
+{
+    "caption": "Value Presentation",
+    "conversions": [
+        {
+            "converts": [
+                {
+                    "parameter": "DIGITS",
+                    "type": "constant",
+                    "value": 0
+                },
+                {
+                    "field": "IntervalMinValue",
+                    "parameter": "INTERVALS",
+                    "type": "ceil"
+                },
+                {
+                    "field": "IntervalMaxValue",
+                    "parameter": "INTERVALS",
+                    "type": "floor"
+                },
+                {
+                    "condition": {
+                        "comparison": 2,
+                        "parameter1": "IntervalMinValue",
+                        "parameter2": "IntervalMaxValue",
+                        "type": "dynamic"
+                    },
+                    "parameter": "INTERVALS",
+                    "type": "listRemoveWhere"
+                }
+            ],
+            "variableType": 1
+        }
+    ],
+    "customIcon": true,
+    "form": "return include(IPS_GetKernelDirEx().'/presentations/valuePresentationForm.php');",
+    "format": "{PREFIX}{VALUE}{SUFFIX}",
+    "groups": [
+        {
+            "format": "{VALUE, list, list OPTIONS equals Value found{{Caption}} other{{VALUE}}}",
+            "id": "{C347198B-D123-B7AA-E108-1410D68564F7}",
+            "name": "Boolean",
+            "presentationParameters": {
+                "OPTIONS": {
+                    "default": "[{\"Value\": false, \"Caption\": \"Off\", \"IconValue\": \"\", \"IconActive\": false, \"ColorActive\": true, \"ColorValue\": 16077123, \"ContentColorActive\": false}, {\"Value\": true, \"Caption\": \"On\", \"IconValue\": \"\", \"IconActive\": false, \"ColorActive\": true, \"ColorValue\": 1692672, \"ContentColorActive\": false}]",
+                    "parameters": {
+                        "Caption": {
+                            "default": "",
+                            "type": 3
+                        },
+                        "ColorActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "ColorValue": {
+                            "default": -1,
+                            "max": 16777215,
+                            "min": -1,
+                            "type": 1
+                        },
+                        "ContentColorActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "ContentColorValue": {
+                            "default": -1,
+                            "max": 16777215,
+                            "min": -1,
+                            "type": 1
+                        },
+                        "IconActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "IconValue": {
+                            "default": "",
+                            "type": 3
+                        },
+                        "Value": {
+                            "default": false,
+                            "type": 0
+                        }
+                    },
+                    "type": 3
+                }
+            },
+            "restrictions": {
+                "variableType": [
+                    0
+                ]
+            }
+        },
+        {
+            "chart": {
+                "max": "MAX",
+                "min": "MIN"
+            },
+            "condition": {
+                "conditions": [
+                    {
+                        "caption": "Maximum Value must be higher than Minimum Value",
+                        "conditions": [
+                            {
+                                "comparison": 4,
+                                "parameter1": "MIN",
+                                "parameter2": "MAX",
+                                "type": "dynamic"
+                            },
+                            {
+                                "comparison": 0,
+                                "parameter": "PERCENTAGE",
+                                "type": "constant",
+                                "value": false
+                            }
+                        ],
+                        "operation": 1,
+                        "type": "multi"
+                    },
+                    {
+                        "caption": "Interval End must be higher or equal to Interval Start",
+                        "condition": {
+                            "comparison": 5,
+                            "parameter1": "IntervalMinValue",
+                            "parameter2": "IntervalMaxValue",
+                            "type": "dynamic"
+                        },
+                        "operation": 0,
+                        "parameter": "INTERVALS",
+                        "type": "list"
+                    }
+                ],
+                "operation": 0,
+                "type": "multi"
+            },
+            "format": [
+                "{INTERVALS_ACTIVE, select, true{",
+                "{VALUE, list, list INTERVALS minimum IntervalMinValue maximum IntervalMaxValue found {",
+                "{ConstantActive, select, true{{ConstantValue}} other{",
+                "{PrefixActive, select, true{{PrefixValue}} other{{PREFIX}}}",
+                "{VALUE, ipsnumber, digits {DigitsActive, select, true{{DigitsValue}} other {{DIGITS}}} factor {ConversionFactor} thousandsSeparator {{THOUSANDS_SEPARATOR}} decimalSeparator {{DECIMAL_SEPARATOR}}}",
+                "{SuffixActive, select, true{{SuffixValue}} other{{SUFFIX}}}",
+                "}}",
+                "} other {",
+                "{PREFIX}",
+                "{VALUE, ipsnumber, percentage {PERCENTAGE} min {MIN} max {MAX} digits {DIGITS} thousandsSeparator {{THOUSANDS_SEPARATOR}} decimalSeparator {{DECIMAL_SEPARATOR}}}",
+                "{SUFFIX}",
+                "}}",
+                "} other{",
+                "{PREFIX}",
+                "{VALUE, ipsnumber, percentage {PERCENTAGE} min {MIN} max {MAX} digits {DIGITS} thousandsSeparator {{THOUSANDS_SEPARATOR}} decimalSeparator {{DECIMAL_SEPARATOR}}}",
+                "{SUFFIX}",
+                "}}"
+            ],
+            "id": "{883E24FA-9174-4E4A-C12E-0A739F0A2FF4}",
+            "name": "Numeric",
+            "presentationParameters": {
+                "DECIMAL_SEPARATOR": {
+                    "default": "Client",
+                    "type": 3
+                },
+                "DIGITS": {
+                    "default": 2,
+                    "min": 0,
+                    "type": 1
+                },
+                "INTERVALS": {
+                    "default": "[]",
+                    "parameters": {
+                        "ColorActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "ColorValue": {
+                            "default": -1,
+                            "max": 16777215,
+                            "min": -1,
+                            "type": 1
+                        },
+                        "ConstantActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "ConstantValue": {
+                            "default": "",
+                            "type": 3
+                        },
+                        "ContentColorActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "ContentColorValue": {
+                            "default": -1,
+                            "max": 16777215,
+                            "min": -1,
+                            "type": 1
+                        },
+                        "ConversionFactor": {
+                            "default": 1,
+                            "type": 2
+                        },
+                        "DigitsActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "DigitsValue": {
+                            "default": 0,
+                            "min": 0,
+                            "type": 1
+                        },
+                        "IconActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "IconValue": {
+                            "default": "",
+                            "type": 3
+                        },
+                        "IntervalMaxValue": {
+                            "default": 0,
+                            "type": "variableType"
+                        },
+                        "IntervalMinValue": {
+                            "default": 0,
+                            "type": "variableType"
+                        },
+                        "PrefixActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "PrefixValue": {
+                            "default": "",
+                            "type": 3
+                        },
+                        "SuffixActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "SuffixValue": {
+                            "default": "",
+                            "type": 3
+                        }
+                    },
+                    "type": 3
+                },
+                "INTERVALS_ACTIVE": {
+                    "default": false,
+                    "type": 0
+                },
+                "MAX": {
+                    "default": 100,
+                    "type": "variableType"
+                },
+                "MIN": {
+                    "default": 0,
+                    "type": "variableType"
+                },
+                "THOUSANDS_SEPARATOR": {
+                    "default": "",
+                    "type": 3
+                }
+            },
+            "restrictions": {
+                "variableType": [
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "format": "{VALUE, list, list OPTIONS equals Value found{{Caption}} other{{PREFIX}{VALUE}{SUFFIX}}}",
+            "id": "{B7DB2EF9-BF81-B5EA-BCE5-35999C792C69}",
+            "name": "String",
+            "presentationParameters": {
+                "MULTILINE": {
+                    "default": false,
+                    "type": 0
+                },
+                "OPTIONS": {
+                    "default": "[]",
+                    "parameters": {
+                        "Caption": {
+                            "default": "",
+                            "type": 3
+                        },
+                        "ColorActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "ColorValue": {
+                            "default": -1,
+                            "max": 16777215,
+                            "min": -1,
+                            "type": 1
+                        },
+                        "ContentColorActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "ContentColorValue": {
+                            "default": -1,
+                            "max": 16777215,
+                            "min": -1,
+                            "type": 1
+                        },
+                        "IconActive": {
+                            "default": false,
+                            "type": 0
+                        },
+                        "IconValue": {
+                            "default": "",
+                            "type": 3
+                        },
+                        "Value": {
+                            "default": "",
+                            "type": 3
+                        }
+                    },
+                    "type": 3
+                }
+            },
+            "restrictions": {
+                "variableType": [
+                    3
+                ]
+            }
+        }
+    ],
+    "id": "{3319437D-7CDE-699D-750A-3C6A3841FA75}",
+    "locale": {
+        "de": {
+            "Above the value": "Über dem Wert",
+            "Absolute": "Absolut",
+            "Apostrophe (')": "Hochkomma (')",
+            "Background Color": "Hintergrundfarbe",
+            "Behind the value": "Hinter dem Wert",
+            "Below the value": "Unter dem Wert",
+            "Caption": "Beschriftung",
+            "Color": "Farbe",
+            "Comma (,)": "Komma (,)",
+            "Constant": "Konstante",
+            "Conversion Factor": "Umrechnungsfaktor",
+            "Decimal Separator": "Dezimaltrennzeichen",
+            "Default": "Standard",
+            "Default Color": "Standardfarbe",
+            "Default Icon": "Standardicon",
+            "Default from Client": "Standard vom Nutzer",
+            "Digits": "Nachkommastellen",
+            "Display": "Anzeige",
+            "Display Style": "Darstellungsstil",
+            "Display Type": "Anzeigetyp",
+            "Display type": "Anzeigetyp",
+            "Dot (.)": "Punkt (.)",
+            "Formatted Value": "Formatierter Wert",
+            "Icon": "Icon",
+            "Icons Only": "Nur Icons",
+            "Interval": "Intervall",
+            "Interval End": "Ende des Intervalls",
+            "Interval End must be higher or equal to Interval Start": "Ende des Intervalls muss größer oder gleich Anfang des Intervalls sein",
+            "Interval Start": "Anfang des Intervalls",
+            "Loading...": "Lade...",
+            "Maximum Value (for percentage and chart)": "Maximaler Wert (für Prozentual und Diagramm)",
+            "Maximum Value must be higher than Minimum Value": "Maximaler Wert muss größer als Minimaler Wert sein",
+            "Minimum Value (for percentage and chart)": "Minimaler Wert (für Prozentual und Diagramm)",
+            "Multiline": "Mehrere Zeilen",
+            "None": "Keines",
+            "None of these": "Keine hiervon",
+            "Numeric": "Numerisch",
+            "Overwrite Background Color": "Überschreibe Hintergrundfarbe",
+            "Overwrite Digits": "Überschreibe Nachkommastellen",
+            "Overwrite Icon": "Überschreibe Icon",
+            "Overwrite Prefix": "Überschreibe Präfix",
+            "Overwrite Suffix": "Überschreibe Suffix",
+            "Overwrite Text Color": "Überschreibe Textfarbe",
+            "Percentage": "Prozentual",
+            "Prefix": "Präfix",
+            "Preview Chart Settings": "Vorschau-Diagramm Einstellungen",
+            "Show Preview": "Vorschau anzeigen",
+            "Space ( )": "Leerzeichen ( )",
+            "Stepsize must be positive": "Schrittgröße muss positiv sein",
+            "Suffix": "Suffix",
+            "Temperature": "Temperatur",
+            "Text Color": "Textfarbe",
+            "Text Only": "Nur Text",
+            "Thin space ( )": "Schmales Leerzeichen ( )",
+            "Thousands Separator": "Tausendertrennzeichen",
+            "Use color for": "Farbe verwenden für",
+            "Use updated parameters for specific intervals": "Verwende aktualisierte Parameter für spezifische Intervalle",
+            "Use updated parameters for specific intervals (Intervals cannot be used for the display type percentage)": "Verwende aktualisierte Parameter für spezifische Intervalle (Intervalle können für den Darstellungstyp Prozentual nicht verwendet werden)",
+            "Value": "Wert",
+            "Value Presentation": "Wertanzeige",
+            "Variable Usage": "Verwendung der Variable",
+            "[{\"Value\": false, \"Caption\": \"Off\", \"IconValue\": \"\", \"IconActive\": false, \"ColorActive\": true, \"ColorValue\": 16077123, \"ContentColorActive\": false}, {\"Value\": true, \"Caption\": \"On\", \"IconValue\": \"\", \"IconActive\": false, \"ColorActive\": true, \"ColorValue\": 1692672, \"ContentColorActive\": false}]": "[{\"Value\": false, \"Caption\": \"Aus\", \"IconValue\": \"\", \"IconActive\": false, \"ColorActive\": true, \"ColorValue\": 16077123, \"ContentColorActive\": false}, {\"Value\": true, \"Caption\": \"An\", \"IconValue\": \"\", \"IconActive\": false, \"ColorActive\": true, \"ColorValue\": 1692672, \"ContentColorActive\": false}]"
+        }
+    },
+    "presentationParameters": {
+        "COLOR": {
+            "default": -1,
+            "max": 16777215,
+            "min": -1,
+            "type": 1
+        },
+        "CONTENT_COLOR": {
+            "default": -1,
+            "max": 16777215,
+            "min": -1,
+            "type": 1
+        },
+        "DISPLAY_TYPE": {
+            "default": 0,
+            "type": 1,
+            "values": [
+                0,
+                1
+            ]
+        },
+        "ICON": {
+            "default": "",
+            "type": 3
+        },
+        "PERCENTAGE": {
+            "default": false,
+            "type": 0
+        },
+        "PREFIX": {
+            "default": "",
+            "type": 3
+        },
+        "PREVIEW_STYLE": {
+            "default": 1,
+            "type": 1,
+            "values": [
+                0,
+                1,
+                2
+            ]
+        },
+        "SHOW_PREVIEW": {
+            "default": true,
+            "type": 0
+        },
+        "SUFFIX": {
+            "default": "",
+            "type": 3
+        },
+        "USAGE_TYPE": {
+            "default": 0,
+            "type": 1,
+            "values": [
+                0,
+                1
+            ]
+        }
+    },
+    "presentationValue": [
+        "switch ($_IPS['VARIABLE_TYPE']) {",
+        "  case VARIABLETYPE_BOOLEAN:",
+        "    return true;",
+        "  case VARIABLETYPE_INTEGER:",
+        "    return 123;",
+        "  case VARIABLETYPE_FLOAT:",
+        "    return 123.456;",
+        "  case VARIABLETYPE_STRING:",
+        "    return 'Symcon';",
+        "}"
+    ],
+    "restrictions": {
+        "objectType": [
+            2
+        ],
+        "requestAction": false
+    }
+}

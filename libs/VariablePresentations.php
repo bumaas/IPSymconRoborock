@@ -121,7 +121,8 @@ class VariablePresentations
      * Read-only Aufzählung: bildet Integer-Werte über die Wertanzeige (INTERVALS) auf Texte ab.
      * Anders als enumeration() (VARIABLE_PRESENTATION_ENUMERATION) benötigt die Wertanzeige
      * keine Variablenaktion und ist damit für read-only Statusvariablen geeignet.
-     * Erwartet dieselbe Options-Struktur wie enumeration(): Value, Caption, IconValue, Color.
+     * Erwartet dieselbe Options-Struktur wie enumeration(): Value, Caption, IconValue, Color
+     * (Color wird im Intervall zu ColorValue, Test: tests/check-presentation-parameters.php).
      */
     public static function valueEnumeration(array $options): array
     {
@@ -149,8 +150,9 @@ class VariablePresentations
                 'DigitsValue'      => 0,
                 'IconActive'       => $icon !== '',
                 'IconValue'        => $icon,
+                // Die Wertanzeige heißt das Farbfeld im Intervall ColorValue, nicht Color wie die Aufzählung
                 'ColorActive'      => $color !== -1,
-                'Color'            => $color
+                'ColorValue'       => $color
             ];
         }
 

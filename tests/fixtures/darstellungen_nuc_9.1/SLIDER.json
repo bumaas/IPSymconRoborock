@@ -1,0 +1,320 @@
+{
+    "caption": "Slider",
+    "chart": {
+        "max": "MAX",
+        "min": "MIN",
+        "step": "STEP_SIZE"
+    },
+    "condition": {
+        "conditions": [
+            {
+                "caption": "Maximum Value must be higher than Minimum Value",
+                "comparison": 4,
+                "parameter1": "MIN",
+                "parameter2": "MAX",
+                "type": "dynamic"
+            },
+            {
+                "caption": "Stepsize must be positive",
+                "comparison": 3,
+                "parameter": "STEP_SIZE",
+                "type": "constant",
+                "value": 0
+            },
+            {
+                "caption": "Interval End must be higher or equal to Interval Start",
+                "condition": {
+                    "comparison": 5,
+                    "parameter1": "IntervalMinValue",
+                    "parameter2": "IntervalMaxValue",
+                    "type": "dynamic"
+                },
+                "operation": 0,
+                "parameter": "INTERVALS",
+                "type": "list"
+            }
+        ],
+        "operation": 0,
+        "type": "multi"
+    },
+    "conversions": [
+        {
+            "converts": [
+                {
+                    "parameter": "STEP_SIZE",
+                    "type": "round"
+                },
+                {
+                    "parameter": "DIGITS",
+                    "type": "constant",
+                    "value": 0
+                },
+                {
+                    "field": "IntervalMinValue",
+                    "parameter": "INTERVALS",
+                    "type": "ceil"
+                },
+                {
+                    "field": "IntervalMaxValue",
+                    "parameter": "INTERVALS",
+                    "type": "floor"
+                },
+                {
+                    "condition": {
+                        "comparison": 2,
+                        "parameter1": "IntervalMinValue",
+                        "parameter2": "IntervalMaxValue",
+                        "type": "dynamic"
+                    },
+                    "parameter": "INTERVALS",
+                    "type": "listRemoveWhere"
+                }
+            ],
+            "variableType": 1
+        }
+    ],
+    "customIcon": true,
+    "form": "return include(IPS_GetKernelDirEx().'/presentations/sliderForm.php');",
+    "format": [
+        "{INTERVALS_ACTIVE, select, true{",
+        "{VALUE, list, list INTERVALS minimum IntervalMinValue maximum IntervalMaxValue found {",
+        "{ConstantActive, select, true{{ConstantValue}} other{",
+        "{PrefixActive, select, true{{PrefixValue}} other{{PREFIX}}}",
+        "{VALUE, ipsnumber, digits {DigitsActive, select, true{{DigitsValue}} other {{DIGITS}}} factor {ConversionFactor} thousandsSeparator {{THOUSANDS_SEPARATOR}} decimalSeparator {{DECIMAL_SEPARATOR}}}",
+        "{SuffixActive, select, true{{SuffixValue}} other{{SUFFIX}}}",
+        "}}",
+        "} other {",
+        "{PREFIX}",
+        "{VALUE, ipsnumber, percentage {PERCENTAGE} min {MIN} max {MAX} digits {DIGITS} thousandsSeparator {{THOUSANDS_SEPARATOR}} decimalSeparator {{DECIMAL_SEPARATOR}}}",
+        "{SUFFIX}",
+        "}}",
+        "} other{",
+        "{PREFIX}",
+        "{VALUE, ipsnumber, percentage {PERCENTAGE} min {MIN} max {MAX} digits {DIGITS} thousandsSeparator {{THOUSANDS_SEPARATOR}} decimalSeparator {{DECIMAL_SEPARATOR}}}",
+        "{SUFFIX}",
+        "}}"
+    ],
+    "id": "{6B9CAEEC-5958-C223-30F7-BD36569FC57A}",
+    "locale": {
+        "de": {
+            "Absolute": "Absolut",
+            "Apostrophe (')": "Hochkomma (')",
+            "Color": "Farbe",
+            "Color Temperature": "Farbtemperatur",
+            "Color Temperature (Kelvin)": "Farbtemperatur (Kelvin)",
+            "Color Temperature (Mired)": "Farbtemperatur (Mired)",
+            "Comma (,)": "Komma (,)",
+            "Constant": "Konstante",
+            "Conversion Factor": "Umrechnungsfaktor",
+            "Custom": "Benutzerdefiniert",
+            "Custom Gradient": "Benutzerdefinierter Gradient",
+            "Decimal Separator": "Dezimaltrennzeichen",
+            "Default": "Standard",
+            "Default from Client": "Standard vom Nutzer",
+            "Digits": "Nachkommastellen",
+            "Display": "Anzeige",
+            "Display Type": "Anzeigetyp",
+            "Dot (.)": "Punkt (.)",
+            "Formatted Value": "Formatierter Wert",
+            "Gradient": "Gradient",
+            "Icon": "Icon",
+            "Intensity": "Intensität",
+            "Interval": "Intervall",
+            "Interval End": "Ende des Intervalls",
+            "Interval End must be higher or equal to Interval Start": "Ende des Intervalls muss größer oder gleich Anfang des Intervalls sein",
+            "Interval Start": "Anfang des Intervalls",
+            "Loading...": "Lade...",
+            "Maximum Value": "Maximaler Wert",
+            "Maximum Value must be higher than Minimum Value": "Maximaler Wert muss größer als Minimaler Wert sein",
+            "Minimum Value": "Minimaler Wert",
+            "None": "Keines",
+            "None of these": "Keine hiervon",
+            "Overwrite Digits": "Überschreibe Nachkommastellen",
+            "Overwrite Icon": "Überschreibe Icon",
+            "Overwrite Prefix": "Überschreibe Präfix",
+            "Overwrite Suffix": "Überschreibe Suffix",
+            "Percentage": "Prozentual",
+            "Prefix": "Präfix",
+            "Progress": "Fortschritt",
+            "Slider": "Schieberegler",
+            "Space ( )": "Leerzeichen ( )",
+            "Step Size": "Schrittweite",
+            "Stepsize must be positive": "Schrittgröße muss positiv sein",
+            "Suffix": "Suffix",
+            "Temperature": "Temperatur",
+            "Thin space ( )": "Schmales Leerzeichen ( )",
+            "Thousands Separator": "Tausendertrennzeichen",
+            "Use updated parameters for specific intervals": "Verwende aktualisierte Parameter für spezifische Intervalle",
+            "Use updated parameters for specific intervals (Intervals cannot be used for the display type percentage)": "Verwende aktualisierte Parameter für spezifische Intervalle (Intervalle können für den Darstellungstyp Prozentual nicht verwendet werden)",
+            "Value": "Wert",
+            "Value Presentation": "Darstellung des Werts",
+            "Variable Usage": "Verwendung der Variable",
+            "Volume": "Lautstärke"
+        }
+    },
+    "presentationParameters": {
+        "CUSTOM_GRADIENT": {
+            "default": "[]",
+            "parameters": {
+                "Color": {
+                    "default": 0,
+                    "max": 16777215,
+                    "min": 0,
+                    "type": 1
+                },
+                "Value": {
+                    "default": 0,
+                    "type": "variableType"
+                }
+            },
+            "type": 3
+        },
+        "DECIMAL_SEPARATOR": {
+            "default": "Client",
+            "type": 3
+        },
+        "DIGITS": {
+            "default": 0,
+            "min": 0,
+            "type": 1
+        },
+        "GRADIENT_TYPE": {
+            "default": 0,
+            "type": 1,
+            "values": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        "ICON": {
+            "default": "",
+            "type": 3
+        },
+        "INTERVALS": {
+            "default": "[]",
+            "parameters": {
+                "ConstantActive": {
+                    "default": true,
+                    "type": 0
+                },
+                "ConstantValue": {
+                    "default": "",
+                    "type": 3
+                },
+                "ConversionFactor": {
+                    "default": 1,
+                    "type": 2
+                },
+                "DigitsActive": {
+                    "default": false,
+                    "type": 0
+                },
+                "DigitsValue": {
+                    "default": 0,
+                    "min": 0,
+                    "type": 1
+                },
+                "IconActive": {
+                    "default": false,
+                    "type": 0
+                },
+                "IconValue": {
+                    "default": "",
+                    "type": 3
+                },
+                "IntervalMaxValue": {
+                    "default": 0,
+                    "type": "variableType"
+                },
+                "IntervalMinValue": {
+                    "default": 0,
+                    "type": "variableType"
+                },
+                "PrefixActive": {
+                    "default": false,
+                    "type": 0
+                },
+                "PrefixValue": {
+                    "default": "",
+                    "type": 3
+                },
+                "SuffixActive": {
+                    "default": false,
+                    "type": 0
+                },
+                "SuffixValue": {
+                    "default": "",
+                    "type": 3
+                }
+            },
+            "type": 3
+        },
+        "INTERVALS_ACTIVE": {
+            "default": false,
+            "type": 0
+        },
+        "MAX": {
+            "default": 100,
+            "type": "variableType"
+        },
+        "MIN": {
+            "default": 0,
+            "type": "variableType"
+        },
+        "PERCENTAGE": {
+            "default": false,
+            "type": 0
+        },
+        "PREFIX": {
+            "default": "",
+            "type": 3
+        },
+        "STEP_SIZE": {
+            "default": 5,
+            "type": "variableType"
+        },
+        "SUFFIX": {
+            "default": "",
+            "type": 3
+        },
+        "THOUSANDS_SEPARATOR": {
+            "default": "",
+            "type": 3
+        },
+        "USAGE_TYPE": {
+            "default": 5,
+            "type": 1,
+            "values": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ]
+        }
+    },
+    "presentationValue": [
+        "$value = (42 * ($_IPS['MAX'] - $_IPS['MIN']) / 100) + $_IPS['MIN'];",
+        "if ($_IPS['STEP_SIZE'] === 0) {",
+        "  return $value;",
+        "}",
+        "else {",
+        "  return $value - fmod($value - $_IPS['MIN'], $_IPS['STEP_SIZE']);",
+        "}"
+    ],
+    "restrictions": {
+        "objectType": [
+            2
+        ],
+        "requestAction": true,
+        "variableType": [
+            1,
+            2
+        ]
+    }
+}

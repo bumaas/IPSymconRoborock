@@ -1,0 +1,157 @@
+{
+    "caption": "Color",
+    "form": "return include(IPS_GetKernelDirEx().'/presentations/colorForm.php');",
+    "format": "",
+    "id": "{05CC3CC2-A0B2-5837-A4A7-A07EA0B9DDFB}",
+    "locale": {
+        "de": {
+            "(None)": "(Keine)",
+            "CIE Diagram": "CIE Diagramm",
+            "CMYK": "CMYK",
+            "Circle": "Kreis",
+            "Color": "Farbe",
+            "Color Curve": "Farbkurve",
+            "Color Space": "Farbraum",
+            "Color Wheel": "Farbrad",
+            "Custom": "Benutzerdefiniert",
+            "Custom Color Curve": "Benutzerdefinierte Farbkurve",
+            "Custom Color Space": "Benutzerdefinierter Farbraum",
+            "Daylight": "Tageslicht",
+            "Daylight (Spring)": "Tageslicht (Frühling)",
+            "Daylight (Summer)": "Tageslicht (Sommer)",
+            "Daylight (Winter)": "Tageslicht (Winter)",
+            "Default Value": "Standardwert",
+            "Encoding": "Kodierung",
+            "Encoding (can only be changed for String Variables)": "Kodierung (kann nur für String-Variablen geändert werden)",
+            "HSL": "HSL",
+            "HSV": "HSV",
+            "RGB": "RGB",
+            "Selection Type": "Auswahltyp",
+            "xy": "xy"
+        }
+    },
+    "presentationParameters": {
+        "COLOR_CURVE": {
+            "default": 0,
+            "type": 1,
+            "values": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        "COLOR_SPACE": {
+            "default": 1,
+            "type": 1,
+            "values": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        "CUSTOM_COLOR_CURVE": {
+            "default": "[]",
+            "parameters": {
+                "x": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "type": 2
+                },
+                "y": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "type": 2
+                }
+            },
+            "type": 3
+        },
+        "CUSTOM_COLOR_SPACE": {
+            "default": "[{\"x\":0.640,\"y\":0.33},{\"x\":0.300,\"y\":0.600},{\"x\":0.150,\"y\":0.060},{\"x\":0.3127,\"y\":0.3290}]",
+            "listLengthMax": 4,
+            "listLengthMin": 4,
+            "parameters": {
+                "x": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "type": 2
+                },
+                "y": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "type": 2
+                }
+            },
+            "type": 3
+        },
+        "ENCODING": {
+            "default": 0,
+            "type": 1,
+            "values": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        "PRESET_VALUES": {
+            "default": "[{\"Color\":16007990},{\"Color\":16761095},{\"Color\":10233776},{\"Color\":48340},{\"Color\":2201331},{\"Color\":15277667}]",
+            "parameters": {
+                "Color": {
+                    "default": 0,
+                    "max": 16777215,
+                    "min": 0,
+                    "type": 1
+                }
+            },
+            "type": 3
+        },
+        "SELECTION": {
+            "default": 0,
+            "type": 1,
+            "values": [
+                0,
+                1
+            ]
+        }
+    },
+    "presentationValue": [
+        "if ($_IPS['VARIABLE_TYPE'] === VARIABLETYPE_INTEGER) {",
+        "  return 0x00cdab;",
+        "}",
+        "if (!isset($_IPS['ENCODING'])) {",
+        "  $_IPS['ENCODING'] = 0;",
+        "}",
+        "switch ($_IPS['ENCODING']) {",
+        "  case 0:",
+        "    return json_encode(['r' => 0, 'g' => 205, 'b' => 171]);",
+        "  case 1:",
+        "    return json_encode(['c' => 100, 'm' => 0, 'y' => 17, 'k' => 20]);",
+        "  case 2:",
+        "    return json_encode(['h' => 170, 's' => 1.0, 'v' => 0.804]);",
+        "  case 3:",
+        "    return json_encode(['h' => 170, 's' => 1.0, 'l' => 0.402]);",
+        "  case 4:",
+        "    return json_encode(['x' => 0.64, 'y' => 0.33]);",
+        "}"
+    ],
+    "restrictions": {
+        "objectType": [
+            2
+        ],
+        "variableType": [
+            1,
+            3
+        ]
+    }
+}

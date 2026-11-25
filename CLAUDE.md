@@ -47,6 +47,15 @@ php tests/check_presentations.php
 Prüft, dass jede Darstellung im Quelltext nur Parameter setzt, die es in dieser Darstellung
 gibt (Symcon 9.1 validiert das selbst); läuft auch in der CI.
 
+Die Einträge der Listenparameter (`INTERVALS`, `OPTIONS`) sieht diese Prüfung nicht. Das
+übernimmt `tests/check-presentation-parameters.php`: Er legt eine Instanz mit allen Schaltern an
+und vergleicht jede Variable mit der Ausgabe von `IPS_GetPresentation()` vom nuc
+(`tests/fixtures/darstellungen_nuc_9.1/`). Anlass war die Store-Ablehnung der Stable am
+25.11.2026: `valueEnumeration()` schrieb im Intervall `Color`, die Wertanzeige kennt dort nur
+`ColorActive`/`ColorValue` (die Aufzählung dagegen heißt das Feld `Color`). Symcon warnt dann
+beim Anlegen „Entry in parameter INTERVALS includes unknown sub-parameters“. Verwendet das Modul
+eine weitere Darstellung, deren Definition dort als Fixture ablegen.
+
 ## Kartenzeichnung: Bildpunkte sind festgehalten
 
 ```

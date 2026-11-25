@@ -1,0 +1,122 @@
+{
+    "caption": "Switch",
+    "customIcon": true,
+    "form": [
+        "return [",
+        "  [",
+        "    'type' => 'CheckBox',",
+        "    'name' => 'USE_ICON_FALSE',",
+        "    'caption' => 'Individual icons based on value',",
+        "    'onChange' => [",
+        "      'IPS_UpdateFormField(\"ICON_TRUE\", \"caption\", $USE_ICON_FALSE ? \"Icon for true\" : \"Icon\", $id);',",
+        "      'IPS_UpdateFormField(\"ICON_FALSE\", \"visible\", $USE_ICON_FALSE, $id);'",
+        "    ]",
+        "  ],",
+        "  [",
+        "    'type' => 'SelectIcon',",
+        "    'name' => 'ICON_TRUE',",
+        "    'caption' => (isset($_IPS['USE_ICON_FALSE']) && $_IPS['USE_ICON_FALSE']) ? 'Icon for true' : 'Icon'",
+        "  ],",
+        "  [",
+        "    'type' => 'SelectIcon',",
+        "    'name' => 'ICON_FALSE',",
+        "    'caption' => 'Icon for false',",
+        "    'visible' => (isset($_IPS['USE_ICON_FALSE']) && $_IPS['USE_ICON_FALSE'])",
+        "  ],",
+        "  [",
+        "    'type' => 'SelectColor',",
+        "    'name' => 'GLOW_COLOR',",
+        "    'caption' => 'Color of glow while active',",
+        "    'allowTransparent' => false,",
+        "  ],",
+        "  [",
+        "    'type' => 'NumberSpinner',",
+        "    'name' => 'GLOW_INTENSITY',",
+        "    'suffix' => '%',",
+        "    'minimum' => 0,",
+        "    'caption' => 'Intensity of glow while active',",
+        "  ],",
+        "  [",
+        "    'type' => 'Select',",
+        "    'name' => 'USAGE_TYPE',",
+        "    'caption' => 'Variable Usage',",
+        "    'options' => [",
+        "      [",
+        "        'caption' => 'On/Off',",
+        "        'value' => 0",
+        "      ],",
+        "      [",
+        "        'caption' => 'Mute Switch',",
+        "        'value' => 1",
+        "      ],",
+        "      [",
+        "        'caption' => 'None of these',",
+        "        'value' => 2",
+        "      ],",
+        "    ]",
+        "  ]",
+        "];"
+    ],
+    "format": "{VALUE, select, true{On} false{Off}}",
+    "id": "{60AE6B26-B3E2-BDB1-A3A1-BE232940664B}",
+    "locale": {
+        "de": {
+            "Color of glow while active": "Farbe des Leuchtens wenn aktiv",
+            "Icon": "Icon",
+            "Icon for false": "Icon für false",
+            "Icon for true": "Icon für true",
+            "Individual icons based on value": "Individuelle Icons passend zum Wert",
+            "Intensity of glow while active": "Intensität des Leuchtens wenn aktiv",
+            "Mute Switch": "Stumm schalten",
+            "None of these": "Keine hiervon",
+            "On/Off": "An/Aus",
+            "Switch": "Schalter",
+            "Variable Usage": "Verwendung der Variable",
+            "{VALUE, select, true{On} false{Off}}": "{VALUE, select, true{An} false{Aus}}"
+        }
+    },
+    "presentationParameters": {
+        "GLOW_COLOR": {
+            "default": 16771899,
+            "max": 16777215,
+            "min": 0,
+            "type": 1
+        },
+        "GLOW_INTENSITY": {
+            "default": 50,
+            "min": 0,
+            "type": 1
+        },
+        "ICON_FALSE": {
+            "default": "power-off",
+            "type": 3
+        },
+        "ICON_TRUE": {
+            "default": "power-off",
+            "type": 3
+        },
+        "USAGE_TYPE": {
+            "default": 0,
+            "type": 1,
+            "values": [
+                0,
+                1,
+                2
+            ]
+        },
+        "USE_ICON_FALSE": {
+            "default": false,
+            "type": 0
+        }
+    },
+    "presentationValue": true,
+    "restrictions": {
+        "objectType": [
+            2
+        ],
+        "requestAction": true,
+        "variableType": [
+            0
+        ]
+    }
+}

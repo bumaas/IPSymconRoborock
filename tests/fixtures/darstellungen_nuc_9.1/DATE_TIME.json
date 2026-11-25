@@ -1,0 +1,157 @@
+{
+    "caption": "Date/Time",
+    "form": [
+        "return [",
+        "   [",
+        "       'type' => 'Select',",
+        "       'name' => 'DATE',",
+        "       'caption' => 'Date Display',",
+        "       'onChange' => 'IPS_UpdateFormField(\\'MONTH_TEXT\\', \\'visible\\', $DATE != 0, $id);',",
+        "       'options' => [",
+        "           [",
+        "               'caption' => 'None',",
+        "               'value' => 0",
+        "           ],",
+        "           [",
+        "               'caption' => 'Year, Month, and Day',",
+        "               'value' => 1",
+        "           ],",
+        "           [",
+        "               'caption' => 'Month and Day',",
+        "               'value' => 2",
+        "           ],",
+        "           [",
+        "               'caption' => 'Year and Month',",
+        "               'value' => 3",
+        "           ]",
+        "       ]",
+        "   ],",
+        "   [",
+        "       'type' => 'Select',",
+        "       'name' => 'MONTH_TEXT',",
+        "       'visible' => (isset($_IPS['DATE']) && ($_IPS['DATE'] != 0)),",
+        "       'caption' => 'Format Month as',",
+        "       'options' => [",
+        "           [",
+        "               'caption' => 'Number',",
+        "               'value' => false",
+        "           ],",
+        "           [",
+        "               'caption' => 'Text',",
+        "               'value' => true",
+        "           ]",
+        "       ]",
+        "   ],",
+        "   [",
+        "       'type' => 'CheckBox',",
+        "       'name' => 'DAY_OF_THE_WEEK',",
+        "       'caption' => 'Show Day of the Week'",
+        "   ],",
+        "   [",
+        "       'type' => 'Select',",
+        "       'name' => 'TIME',",
+        "       'caption' => 'Time Display',",
+        "       'options' => [",
+        "           [",
+        "               'caption' => 'None',",
+        "               'value' => 0",
+        "           ],",
+        "           [",
+        "               'caption' => 'Hours and Minutes',",
+        "               'value' => 1",
+        "           ],",
+        "           [",
+        "               'caption' => 'Hours, Minutes, and Seconds',",
+        "               'value' => 2",
+        "           ]",
+        "       ]",
+        "   ]",
+        "];"
+    ],
+    "format": [
+        "{VALUE, dateTime, dateFormat {",
+        "DATE, select, 0{",
+        "{DAY_OF_THE_WEEK, select, false{-} other{EEEE}}",
+        "} 1{",
+        "{DAY_OF_THE_WEEK, select, false{",
+        "{MONTH_TEXT, select, false{yMd} other{yMMMd}}",
+        "} other{",
+        "{MONTH_TEXT, select, false{yMEd} other{yMMMEd}}",
+        "}}",
+        "} 2{",
+        "{DAY_OF_THE_WEEK, select, false{",
+        "{MONTH_TEXT, select, false{Md} other{MMMd}}",
+        "} other{",
+        "{MONTH_TEXT, select, false{MEd} other{MMMEd}}",
+        "}}",
+        "} other{",
+        "{DAY_OF_THE_WEEK, select, false{",
+        "{MONTH_TEXT, select, false{yM} other{yMMM}}",
+        "} other{",
+        "{MONTH_TEXT, select, false{yME} other{yMMME}}",
+        "}}",
+        "}",
+        "} timeFormat {",
+        "TIME, select, 0{-} 1{Hm} 2{Hms}",
+        "}}"
+    ],
+    "id": "{497C4845-27FA-6E4F-AE37-5D951D3BDBF9}",
+    "locale": {
+        "de": {
+            "Date Display": "Datumsanzeige",
+            "Date/Time": "Datum/Uhrzeit",
+            "Format Month as": "Formatiere Monat als",
+            "Hours and Minutes": "Stunden und Minuten",
+            "Hours, Minutes, and Seconds": "Stunden, Minuten und Sekunden",
+            "Month and Day": "Monat und Tag",
+            "None": "Keine",
+            "Number": "Zahl",
+            "Show Day of the Week": "Zeige Wochentag",
+            "Text": "Text",
+            "Time Display": "Zeitanzeige",
+            "Year and Month": "Jahr und Monat",
+            "Year, Month, and Day": "Jahr, Monat und Tag"
+        }
+    },
+    "presentationParameters": {
+        "DATE": {
+            "default": 2,
+            "type": 1,
+            "values": [
+                0,
+                1,
+                2,
+                3
+            ]
+        },
+        "DAY_OF_THE_WEEK": {
+            "default": false,
+            "type": 0
+        },
+        "MONTH_TEXT": {
+            "default": true,
+            "type": 0
+        },
+        "TIME": {
+            "default": 1,
+            "type": 1,
+            "values": [
+                0,
+                1,
+                2
+            ]
+        }
+    },
+    "presentationValue": [
+        "return time();"
+    ],
+    "restrictions": {
+        "objectType": [
+            2
+        ],
+        "variableType": [
+            1,
+            2
+        ]
+    }
+}
