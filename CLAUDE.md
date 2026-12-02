@@ -116,6 +116,9 @@ sein; der Trait prüft deshalb `is_string()`. Test: `tests/check-return-values.p
 - **Keine Aktion liest eine Datei, deren Pfad der Aufrufer bestimmt** (Store-Review Punkt 1). Bis
   build 110 las der Ident `LoadMapFile` jeden übergebenen Pfad als Karte ein, ein Entwicklungsrest.
   Lokale Dateien liest das Modul nur aus dem eigenen Modulordner. Test: `tests/check-local-files.php`.
+- **Die Mindestversion folgt der Basisklasse** (Anmerkung des Symcon-Reviews zur Stable 2.6 build 117):
+  `IPSModuleStrict` gibt es seit Symcon 8.1, `compatibility.version` in `library.json` nennt deshalb
+  mindestens 8.1, und beide README nennen dieselbe Version. Test: `tests/check-compatibility.php`.
 - **Gespeicherten Stand älterer Versionen mitdenken** (Code-Review 2.4): Eine neue, abgeleitete
   Variable wird in `ApplyChanges` aus dem vorhandenen Attribut gefüllt (sonst bleibt sie nach dem
   Update leer, z. B. `cleaning_records_text`), und Fremdtext wird **beim Lesen** gereinigt, nicht nur

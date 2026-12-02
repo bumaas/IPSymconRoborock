@@ -1,10 +1,10 @@
 # Roborock vacuum cleaner robot
 [![Version](https://img.shields.io/badge/Symcon-PHPModule-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
-[![Version](https://img.shields.io/badge/Symcon%20Version-%3E%205.1-green.svg)](https://www.symcon.de/en/service/documentation/installation/)
+[![Version](https://img.shields.io/badge/Symcon%20Version-%3E%3D%208.1-green.svg)](https://www.symcon.de/en/service/documentation/installation/)
 ![Code](https://img.shields.io/badge/Code-PHP-blue.svg)
 [![StyleCI](https://github.styleci.io/repos/123504524/shield?branch=master)](https://github.styleci.io/repos/123504524)
 
-Module for IP Symcon version 5.1 or higher
+Module for Symcon version 8.1 or higher
 
 ## Documentation
 
@@ -53,7 +53,7 @@ With the module it is possible to control a [Roborock](https://www.roborock.com/
 	  
 ## 2. Requirements
 
-  - Symcon 5.1
+  - Symcon 8.1
   - MI App (Xiaomi)
   - Roborock vacuum cleaner robot (Xiaomi)
 
@@ -87,7 +87,7 @@ _Open_ the object tree.
 
 ![Objektbaum](img/object_tree.png?raw=true "object tree")	
 
-Open the instance _'Modules'_ below core instances in the object tree of Symcon (>= Ver 5.x) with a double-click and press the _Plus_ button.
+Open the instance _'Modules'_ below core instances in the object tree of Symcon with a double-click and press the _Plus_ button.
 
 ![Modules](img/modules.png?raw=true "modules")	
 
@@ -110,13 +110,6 @@ By default, the branch _master_ is loaded, which contains current changes and ad
 Only the _master_ branch is kept current.
 
 ![Master](img/master.png?raw=true "master") 
-
-If an older version of Symcon smaller than version 5.1 (min 4.3) is used, click on the gear on the right side of the list.
-It opens another window,
-
-![SelectBranch](img/select_branch_en.png?raw=true "select branch") 
-
-here you can switch to another branch, for older versions smaller than 5.1 (min 4.3) select _Old-Version_ .
 
 ### b. Obtain the IP address and the token  
 

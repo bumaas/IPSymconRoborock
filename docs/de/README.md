@@ -1,7 +1,7 @@
 # Roborock Staubsauger Roboter
 [![Version](https://img.shields.io/badge/Symcon-PHPModul-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
 
-Modul für Symcon ab Version 6.3
+Modul für Symcon ab Version 8.1
 
 ## Dokumentation
 
@@ -51,7 +51,7 @@ Mit dem Modul ist es möglich, einen [Roborock](https://www.roborock.com/ "Robor
 
 ## 2. Voraussetzungen
 
-- Symcon 6.3
+- Symcon 8.1
 - Roborock Staubsauger-Roboter (Xiaomi)
 - Das Gerät muss in der **Xiaomi Home App** (nicht Roborock App(!)) angelernt sein.
 
