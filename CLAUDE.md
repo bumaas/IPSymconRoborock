@@ -15,7 +15,6 @@ Symcon-Modulbibliothek zur Steuerung von Roborock-/Xiaomi-Saugrobotern
   Fan-Power-Stufen je Modell)
 - `Roborock Robot/RRMapFileParser.php` / `RRMapDraw.php` — Kartendaten parsen/zeichnen
 - `libs/VariablePresentations.php` — Presentation-Helfer (statt Legacy-Profilen)
-- `libs/picture.php` — Karten-Media
 - `library.json` (Repo-Wurzel) — Version, Build, Datum (Build-Konvention siehe globale CLAUDE.md)
 
 ## Branches

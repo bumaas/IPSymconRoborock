@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Kartenzeichnung (RRMapDraw) — Pixel-Regressionstest.
  *
  * Anlass (09.09.2026): Beim Einführen der Style-Prüfung wollte `declare_strict_types` in
- * RRMapDraw.php, RRMapFileParser.php, roborock_vacuum.php und libs/picture.php eingefügt
+ * RRMapDraw.php, RRMapFileParser.php, roborock_vacuum.php und der inzwischen entfernten libs/picture.php eingefügt
  * werden. Der Kartenpfad rechnet aber durchweg mit `float` — `getImage(float $scale)` gibt
  * den Maßstab bis in jede Zeichenmethode weiter — und übergibt die Ergebnisse ungecastet an
  * die GD-Funktionen, die `int` erwarten:

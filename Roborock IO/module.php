@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use JetBrains\PhpStorm\NoReturn;
 
-include __DIR__ . '/../libs/picture.php';
 require_once __DIR__ . '/../libs/DebugMaskTrait.php';
 
 /**

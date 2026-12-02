@@ -45,4 +45,27 @@ echo "\nQuelltext\n";
 $quelle = file_get_contents(__DIR__ . '/../Roborock Robot/module.php');
 pruefe(!str_contains($quelle, 'loadMapFileFromFile'), 'loadMapFileFromFile gibt es nicht mehr');
 
+/*
+ * Das Modul schreibt keine Dateien (Vorab-Review 02.12.2026).
+ *
+ * Bis 2.6 build 118 band die IO libs/picture.php ein. Deren Funktion createPicture() schrieb per
+ * imagepng($newImage, 'temp.png', 9) eine Datei ins Arbeitsverzeichnis. Aufgerufen wurde sie seit dem
+ * Ende des Karten-Uploads (build 113) nicht mehr, der Schreibzugriff stand aber weiter im Paket.
+ */
+echo "\nkein Schreibzugriff auf Dateien\n";
+$wurzel = str_replace(chr(92), '/', dirname(__DIR__));
+pruefe(!file_exists($wurzel . '/libs/picture.php'), 'libs/picture.php gibt es nicht mehr');
+
+$dateien = array_merge(glob($wurzel . '/Roborock */*.php') ?: [], glob($wurzel . '/libs/*.php') ?: []);
+pruefe(count($dateien) >= 7, count($dateien) . ' Quelldateien gefunden');
+$schreibend = '/\b(file_put_contents|fopen|fwrite|fputs|unlink|rename|copy|mkdir|rmdir|tempnam|tmpfile|touch|move_uploaded_file)\s*\(/i';
+$bildDatei  = '/\bimage(png|jpeg|gif|webp|bmp)\s*\(\s*[^,()]+,(?!\s*null\b)/i';
+foreach ($dateien as $datei) {
+    $name = str_replace($wurzel . '/', '', str_replace(chr(92), '/', $datei));
+    $text = (string) file_get_contents($datei);
+    pruefe(!str_contains($text, 'picture.php'), $name . ' bindet picture.php nicht ein');
+    pruefe(preg_match($schreibend, $text, $m) === 0, $name . ' ruft keine schreibende Dateifunktion auf' . (isset($m[1]) ? ': ' . $m[1] : ''));
+    pruefe(preg_match($bildDatei, $text, $m) === 0, $name . ' schreibt kein Bild in eine Datei' . (isset($m[0]) ? ': ' . $m[0] : ''));
+}
+
 ergebnis();
