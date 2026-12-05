@@ -193,6 +193,7 @@ class Roborock extends IPSModuleStrict
     private const BUFFER_LAST_MAP_RAW      = 'last_map_raw'; // zuletzt geladene Karte (gz, base64) für den Download
     private const BUFFER_LAST_STATUS_MESSAGE = 'last_status_message'; // zuletzt geloggte Ursache eines Fehlerstatus
     private const BUFFER_REPORTED_MAP_BLOCK_TYPES ='reported_map_block_types'; // bereits gemeldete unbekannte Blocktypen (JSON-Liste)
+    private const BUFFER_CLEAN_RECORD_QUEUE = 'clean_record_queue'; // noch anzufragende Reinigungsdatensätze (JSON-Liste, älteste zuerst)
 
     // Instanz-Buffer werden beim Speichern auf 512 KB gekürzt; größere Karten nicht ablegen
     private const MAX_MAP_RAW_BUFFER_LENGTH = 400 * 1024;
@@ -5079,12 +5080,11 @@ EOF;
             $clean_records = $data['result']['records'];
         }
 
-        // update clean record details: die jüngsten fünf, älteste zuerst. Die Antworten kommen in dieser Folge
-        // zurück, mehrere neue Reinigungen landen so nacheinander in „Letzte Reinigung“.
+        // update clean record details: älteste zuerst und einen nach dem anderen, der nächste folgt in
+        // get_clean_record_callback. Mehrere neue Reinigungen landen so in zeitlicher Folge in „Letzte Reinigung“.
         if (is_array($clean_records)) {
-            foreach (array_reverse(array_slice($clean_records, 0, self::MAX_NUMBER_OF_CLEAN_RECORDS)) as $record_id) {
-                $this->GetCleanRecord($record_id);
-            }
+            $this->SetBuffer(self::BUFFER_CLEAN_RECORD_QUEUE, json_encode($this->CleanRecordsToRequest($clean_records), JSON_THROW_ON_ERROR));
+            $this->RequestNextCleanRecord();
         }
 
         // return values
@@ -5208,6 +5208,7 @@ EOF;
 
             // return when duration was 0s
             if ($cleaning_duration === 0) {
+                $this->RequestNextCleanRecord();
                 return $data;
             }
 
@@ -5247,17 +5248,68 @@ EOF;
                 $this->WriteLastCleaning($data);
             }
 
+            $this->RequestNextCleanRecord();
             return $data;
         }
 
+        // Keine verwertbare Antwort (etwa die Hülle der IO für eine falsche Message-ID): Die jüngeren Datensätze
+        // bleiben für den nächsten Abruf, sonst überholte eine jüngere Reinigung diese hier.
+        $this->SetBuffer(self::BUFFER_CLEAN_RECORD_QUEUE, '[]');
         return [];
+    }
+
+    /**
+     * Welche der gemeldeten Datensätze angefragt werden, älteste zuerst: die noch nicht gespeicherten und
+     * immer der jüngste, den der Sauger mitunter erst kurz nach dem Reinigungsende ergänzt. Bekannte ältere
+     * Datensätze kosten sonst je eine Anfrage, und scheitert eine davon, verwirft die IO den Rest ihrer
+     * Schlange samt der neuen Reinigung.
+     *
+     * Gespeichert sind die Reinigungen unter ihrer Startzeit. Belegt ist nur der S6 MaxV, dort ist die ID des
+     * Datensatzes die Startzeit. Kennt das Modul keine der IDs, fragt es wie bisher alle fünf an.
+     *
+     * @return list<int|array>
+     */
+    private function CleanRecordsToRequest(array $clean_records): array
+    {
+        $stored = $this->SafeJsonDecode((string)$this->ReadAttributeString(self::ATTRIBUTE_CLEANING_RECORDS), __FUNCTION__ . ' cleaning_records') ?? [];
+
+        $request = [];
+        foreach (array_slice(array_values($clean_records), 0, self::MAX_NUMBER_OF_CLEAN_RECORDS) as $index => $record_id) {
+            if ($index === 0 || !is_int($record_id) || !isset($stored[$record_id])) {
+                $request[] = $record_id;
+            }
+        }
+
+        return array_reverse($request);
+    }
+
+    /**
+     * Den nächsten Reinigungsdatensatz anfragen. Die Datensätze werden einzeln geholt, der nächste erst, wenn
+     * der vorige angekommen ist: Bleibt eine Antwort aus, endet die Reihe, und der nächste Abruf beginnt wieder
+     * beim ältesten fehlenden. „Letzte Reinigung“ übergeht jeden Start vor dem gespeicherten; käme die jüngere
+     * Reinigung vor der älteren an, stünde die ältere nie im Verlauf.
+     */
+    private function RequestNextCleanRecord(): void
+    {
+        $queue = json_decode((string)$this->GetBuffer(self::BUFFER_CLEAN_RECORD_QUEUE), true);
+        if (!is_array($queue) || $queue === []) {
+            return;
+        }
+
+        $record_id = array_shift($queue);
+        // erst merken, dann anfragen: Geht die Anfrage sofort hinaus, läuft ihr Callback noch in diesem Aufruf
+        $this->SetBuffer(self::BUFFER_CLEAN_RECORD_QUEUE, json_encode($queue, JSON_THROW_ON_ERROR));
+        if (is_int($record_id) || is_array($record_id)) {
+            $this->GetCleanRecord($record_id);
+        }
     }
 
     /**
      * Die Reinigung als JSON-Objekt in „Letzte Reinigung“ schreiben, einmal je Reinigung. Ein Archiv der
      * Variable hält damit den Verlauf. Ältere und unveränderte Datensätze werden übergangen, sonst stünde
      * jede Reinigung bei jedem Abholen erneut im Archiv. Derselbe Start mit anderen Werten wird geschrieben:
-     * Der Sauger ergänzt den Datensatz mitunter erst kurz nach dem Reinigungsende.
+     * Der Sauger ergänzt den Datensatz mitunter erst kurz nach dem Reinigungsende. Dass keine neue Reinigung
+     * als „älter“ übergangen wird, sichert die Abholfolge (RequestNextCleanRecord).
      */
     private function WriteLastCleaning(array $record): void
     {

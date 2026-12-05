@@ -121,10 +121,17 @@ sein; der Trait prüft deshalb `is_string()`. Test: `tests/check-return-values.p
 - **„Letzte Reinigung“ (`last_cleaning`) ist für das Archiv gedacht** (seit 2.7): ein JSON-Objekt je
   Reinigung (`start`, `end`, `duration`, `area`, `error`, `completed`), geschrieben in
   `WriteLastCleaning()`. Jeder Schreibvorgang wird beim Anwender ein Archiveintrag, deshalb schreibt
-  das Modul nur einen neueren Start oder denselben Start mit geänderten Werten, und
-  `get_clean_summary_callback` holt die jüngsten fünf Datensätze vom ältesten zum jüngsten ab.
+  das Modul nur einen neueren Start oder denselben Start mit geänderten Werten.
   Die Archivierung schaltet das Modul nicht selbst ein. Die Schlüsselnamen stehen in beiden README
   und sind damit Schnittstelle. Test: `tests/check-last-cleaning.php`.
+- **Reinigungsdatensätze kommen einzeln und in zeitlicher Folge** (Code-Review 05.12.2026): Nach
+  `get_clean_summary` fragt das Modul nur an, was noch nicht im Attribut `cleaning_records` steht, dazu
+  den jüngsten Datensatz zur Nachkontrolle (`CleanRecordsToRequest()`), älteste zuerst. Der nächste folgt
+  erst, wenn der vorige angekommen ist (`RequestNextCleanRecord()`, Buffer `clean_record_queue`). Bleibt
+  eine Antwort aus, endet die Reihe: `WriteLastCleaning()` übergeht jeden Start vor dem gespeicherten,
+  eine jüngere Reinigung darf die ältere deshalb nie überholen. Die IO verwirft nach einer gescheiterten
+  Anfrage den Rest ihrer Schlange, darum steht vor der neuen Reinigung keine Anfrage nach Bekanntem.
+  Dass die ID eines Datensatzes seine Startzeit ist, ist nur am S6 MaxV belegt; sonst bleibt es bei fünf.
 - **Gespeicherten Stand älterer Versionen mitdenken** (Code-Review 2.4): Eine neue, abgeleitete
   Variable wird in `ApplyChanges` aus dem vorhandenen Attribut gefüllt (sonst bleibt sie nach dem
   Update leer, z. B. `cleaning_records_text`), und Fremdtext wird **beim Lesen** gereinigt, nicht nur
