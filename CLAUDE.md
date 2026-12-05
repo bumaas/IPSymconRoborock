@@ -118,6 +118,13 @@ sein; der Trait prüft deshalb `is_string()`. Test: `tests/check-return-values.p
 - **Die Mindestversion folgt der Basisklasse** (Anmerkung des Symcon-Reviews zur Stable 2.6 build 117):
   `IPSModuleStrict` gibt es seit Symcon 8.1, `compatibility.version` in `library.json` nennt deshalb
   mindestens 8.1, und beide README nennen dieselbe Version. Test: `tests/check-compatibility.php`.
+- **„Letzte Reinigung“ (`last_cleaning`) ist für das Archiv gedacht** (seit 2.7): ein JSON-Objekt je
+  Reinigung (`start`, `end`, `duration`, `area`, `error`, `completed`), geschrieben in
+  `WriteLastCleaning()`. Jeder Schreibvorgang wird beim Anwender ein Archiveintrag, deshalb schreibt
+  das Modul nur einen neueren Start oder denselben Start mit geänderten Werten, und
+  `get_clean_summary_callback` holt die jüngsten fünf Datensätze vom ältesten zum jüngsten ab.
+  Die Archivierung schaltet das Modul nicht selbst ein. Die Schlüsselnamen stehen in beiden README
+  und sind damit Schnittstelle. Test: `tests/check-last-cleaning.php`.
 - **Gespeicherten Stand älterer Versionen mitdenken** (Code-Review 2.4): Eine neue, abgeleitete
   Variable wird in `ApplyChanges` aus dem vorhandenen Attribut gefüllt (sonst bleibt sie nach dem
   Update leer, z. B. `cleaning_records_text`), und Fremdtext wird **beim Lesen** gereinigt, nicht nur

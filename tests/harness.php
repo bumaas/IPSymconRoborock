@@ -44,6 +44,10 @@ final class RoborockHarness extends Roborock
     public array $anfragen = [];
     /** @var list<bool> je Anfrage: sofort gesendet (immediate) oder in die Warteschlange */
     public array $sofort = [];
+    /** @var list<array> Parameter je Anfrage, in derselben Reihenfolge wie $anfragen */
+    public array $parameter = [];
+    /** @var array<string, list<mixed>> jeder Schreibvorgang je Ident, also das, was ein Archiv der Variable sähe */
+    public array $geschrieben = [];
 
     public function id(): int
     {
@@ -56,10 +60,17 @@ final class RoborockHarness extends Roborock
         $methode          = $buffer['method'];
         $this->anfragen[] = $methode;
         $this->sofort[]   = (bool)$buffer['immediate'];
+        $this->parameter[] = (array)($buffer['params'] ?? []);
         if (!$buffer['immediate']) {
             return ''; // wie die echte IO: Auftrag in die Warteschlange, Antwort kommt später über ReceiveData
         }
         return $this->ioAntworten[$methode] ?? $this->ioAntwort;
+    }
+
+    protected function SetValue(string $Ident, mixed $Value): bool
+    {
+        $this->geschrieben[$Ident][] = $Value;
+        return parent::SetValue($Ident, $Value);
     }
 
     /** nachgebildete Roborock IO ist aktiv (wie auf der Anlage) */

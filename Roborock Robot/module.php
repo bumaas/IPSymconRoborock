@@ -271,6 +271,7 @@ class Roborock extends IPSModuleStrict
     private const IDENT_CONSUMABLES               = 'consumables';
     private const IDENT_CONSUMABLES_TEXT          = 'consumables_text';
     private const IDENT_CLEANING_RECORDS_TEXT     = 'cleaning_records_text';
+    private const IDENT_LAST_CLEANING             = 'last_cleaning';
     private const IDENT_WATER_BOX_STATUS          = 'water_box_status';
     private const IDENT_WATER_BOX_CARRIAGE_STATUS = 'water_box_carriage_status'; //Anmerkung: Der Unterschied zwischen 'water_box_status' und 'water_box_carriage_status' ist unklar
     private const IDENT_MAP_STATUS                = 'map_status';
@@ -748,16 +749,23 @@ class Roborock extends IPSModuleStrict
             $position = $this->_getPosition();
             $this->RegisterVariableString('cleaning_records', $this->Translate('Cleaning Records'), VariablePresentations::webContent(), $position);
             $this->RegisterVariableString(self::IDENT_CLEANING_RECORDS_TEXT, $this->Translate('Cleaning Records (Text)'), '', $position);
+            $this->RegisterVariableString(self::IDENT_LAST_CLEANING, $this->Translate('Last Cleaning'), '', $position);
             // aus den gespeicherten Reinigungen füllen — sonst bliebe der mit 2.4 neue Klartext bis zur nächsten Reinigung leer
             $records = $this->SafeJsonDecode($this->ReadAttributeString(self::ATTRIBUTE_CLEANING_RECORDS), __FUNCTION__ . ' cleaning_records');
             if (is_array($records) && $records !== []) {
                 $this->WriteCleaningRecordVariables($records);
+                // ebenso die mit 2.7 neue „Letzte Reinigung“: die jüngste gespeicherte, die Schlüssel sind die Startzeiten
+                $newest = $records[max(array_keys($records))];
+                if (is_array($newest)) {
+                    $this->WriteLastCleaning($newest);
+                }
             }
         } else {
             $this->UnregisterVariable('clean_time');
             $this->UnregisterVariable('total_clean_time');
             $this->UnregisterVariable('cleaning_records');
             $this->UnregisterVariable(self::IDENT_CLEANING_RECORDS_TEXT);
+            $this->UnregisterVariable(self::IDENT_LAST_CLEANING);
         }
 
         // Altlasten früherer Versionen nennen; gelöscht wird nur per Knopf im Formular
@@ -5071,12 +5079,12 @@ EOF;
             $clean_records = $data['result']['records'];
         }
 
-        // update clean record details
-        foreach ($clean_records as $key => $record_id) {
-            if ($key >= self::MAX_NUMBER_OF_CLEAN_RECORDS) {
-                break;
+        // update clean record details: die jüngsten fünf, älteste zuerst. Die Antworten kommen in dieser Folge
+        // zurück, mehrere neue Reinigungen landen so nacheinander in „Letzte Reinigung“.
+        if (is_array($clean_records)) {
+            foreach (array_reverse(array_slice($clean_records, 0, self::MAX_NUMBER_OF_CLEAN_RECORDS)) as $record_id) {
+                $this->GetCleanRecord($record_id);
             }
-            $this->GetCleanRecord($record_id);
         }
 
         // return values
@@ -5236,12 +5244,49 @@ EOF;
 
                 $this->WriteAttributeString(self::ATTRIBUTE_CLEANING_RECORDS, json_encode($cleaning_records, JSON_THROW_ON_ERROR));
                 $this->WriteCleaningRecordVariables($cleaning_records);
+                $this->WriteLastCleaning($data);
             }
 
             return $data;
         }
 
         return [];
+    }
+
+    /**
+     * Die Reinigung als JSON-Objekt in „Letzte Reinigung“ schreiben, einmal je Reinigung. Ein Archiv der
+     * Variable hält damit den Verlauf. Ältere und unveränderte Datensätze werden übergangen, sonst stünde
+     * jede Reinigung bei jedem Abholen erneut im Archiv. Derselbe Start mit anderen Werten wird geschrieben:
+     * Der Sauger ergänzt den Datensatz mitunter erst kurz nach dem Reinigungsende.
+     */
+    private function WriteLastCleaning(array $record): void
+    {
+        if (!@$this->GetIDForIdent(self::IDENT_LAST_CLEANING)) {
+            return;
+        }
+
+        $start = (int)($record['starttime'] ?? 0);
+        if ($start <= 0) {
+            return;
+        }
+
+        $json = json_encode([
+            'start'     => $start,
+            'end'       => (int)($record['endtime'] ?? 0),
+            'duration'  => (int)($record['cleaningduration'] ?? 0),
+            'area'      => (float)($record['area'] ?? 0),
+            'error'     => (int)($record['errors'] ?? 0),
+            'completed' => (bool)($record['completed'] ?? false)
+        ], JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+
+        $current   = (string)$this->GetValue(self::IDENT_LAST_CLEANING);
+        $last      = json_decode($current, true);
+        $lastStart = is_array($last) ? (int)($last['start'] ?? 0) : 0;
+        if ($start < $lastStart || $json === $current) {
+            return;
+        }
+
+        $this->SetValue(self::IDENT_LAST_CLEANING, $json);
     }
 
     /** Tabelle (HTML) und Klartext der letzten Reinigungen schreiben */
