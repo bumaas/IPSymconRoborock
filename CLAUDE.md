@@ -123,7 +123,8 @@ sein; der Trait prüft deshalb `is_string()`. Test: `tests/check-return-values.p
   `WriteLastCleaning()`. Jeder Schreibvorgang wird beim Anwender ein Archiveintrag, deshalb schreibt
   das Modul nur einen neueren Start oder denselben Start mit geänderten Werten.
   Die Archivierung schaltet das Modul nicht selbst ein. Die Schlüsselnamen stehen in beiden README
-  und sind damit Schnittstelle. Test: `tests/check-last-cleaning.php`.
+  und sind damit Schnittstelle. Die Variable wird versteckt angelegt (`IPS_SetHidden` nur, wenn
+  `RegisterVariableString` sie neu erstellt hat). Test: `tests/check-last-cleaning.php`.
 - **Reinigungsdatensätze kommen einzeln und in zeitlicher Folge** (Code-Review 05.12.2026): Nach
   `get_clean_summary` fragt das Modul nur an, was noch nicht im Attribut `cleaning_records` steht, dazu
   den jüngsten Datensatz zur Nachkontrolle (`CleanRecordsToRequest()`), älteste zuerst. Der nächste folgt

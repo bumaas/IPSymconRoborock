@@ -139,6 +139,15 @@ pruefe(wert($m, IDENT) === '', 'ohne Reinigung leer');
 $locale = json_decode(file_get_contents(dirname(__DIR__) . '/Roborock Robot/locale.json'), true, 512, JSON_THROW_ON_ERROR);
 pruefe(($locale['translations']['de']['Last Cleaning'] ?? '') === 'Letzte Reinigung', 'deutsch „Letzte Reinigung“');
 
+echo "\nversteckt angelegt (rohes JSON gehört nicht in die Visualisierung)\n";
+pruefe($vid && IPS_GetObject($vid)['ObjectIsHidden'] === true, 'beim Anlegen versteckt');
+$textId = @IPS_GetObjectIDByIdent('cleaning_records_text', $m->id());
+pruefe($textId && IPS_GetObject($textId)['ObjectIsHidden'] === false, 'der Klartext daneben bleibt sichtbar');
+// Die Sichtbarkeit gehört nach dem Anlegen dem Anwender (Store-Richtlinien Punkt 11).
+IPS_SetHidden((int)$vid, false);
+IPS_ApplyChanges($m->id());
+pruefe($vid && IPS_GetObject($vid)['ObjectIsHidden'] === false, 'vom Anwender eingeblendet: bleibt nach erneutem Übernehmen sichtbar');
+
 echo "\nerster Abruf, noch nichts gespeichert: älteste zuerst, eine Anfrage nach der anderen\n";
 $ab = count($m->anfragen);
 empfange($m, 'get_clean_summary', $summary);

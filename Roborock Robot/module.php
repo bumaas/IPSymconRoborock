@@ -750,7 +750,10 @@ class Roborock extends IPSModuleStrict
             $position = $this->_getPosition();
             $this->RegisterVariableString('cleaning_records', $this->Translate('Cleaning Records'), VariablePresentations::webContent(), $position);
             $this->RegisterVariableString(self::IDENT_CLEANING_RECORDS_TEXT, $this->Translate('Cleaning Records (Text)'), '', $position);
-            $this->RegisterVariableString(self::IDENT_LAST_CLEANING, $this->Translate('Last Cleaning'), '', $position);
+            if ($this->RegisterVariableString(self::IDENT_LAST_CLEANING, $this->Translate('Last Cleaning'), '', $position)) {
+                // rohes JSON für Archiv und Skripte: als Vorbelegung versteckt, danach entscheidet der Anwender
+                IPS_SetHidden($this->GetIDForIdent(self::IDENT_LAST_CLEANING), true);
+            }
             // aus den gespeicherten Reinigungen füllen — sonst bliebe der mit 2.4 neue Klartext bis zur nächsten Reinigung leer
             $records = $this->SafeJsonDecode($this->ReadAttributeString(self::ATTRIBUTE_CLEANING_RECORDS), __FUNCTION__ . ' cleaning_records');
             if (is_array($records) && $records !== []) {
